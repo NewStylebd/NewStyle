@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Style | Fashion & Lifestyle</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,"Noto Sans Bengali",sans-serif;
+  background:#f4f8f8;
+  color:#173437
+}
+header{
+  background:#005456;
+  color:white;
+  padding:18px 15px;
+  position:sticky;
+  top:0;
+  z-index:10
+}
+.container{max-width:1100px;margin:auto;padding:0 15px}
+.logo{font-size:28px;font-weight:bold}
+.logo small{display:block;font-size:12px;font-weight:normal}
+nav{margin-top:12px;display:flex;gap:7px;flex-wrap:wrap}
+button{
+  border:0;
+  border-radius:8px;
+  padding:11px 15px;
+  font-weight:bold;
+  cursor:pointer
+}
+.navbtn{background:white;color:#005456}
+.primary{background:#0b6c6e;color:white}
+.gold{background:#e8b544;color:#173437}
+main{padding:25px 0}
+.hero{
+  background:white;
+  padding:35px 25px;
+  border-radius:18px;
+  margin-bottom:20px
+}
+.hero h1{font-size:38px;margin:0 0 10px}
+.hero p{font-size:17px;line-height:1.7}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px
+}
+.card,.product{
+  background:white;
+  padding:16px;
+  border-radius:14px;
+  box-shadow:0 3px 15px #0001
+}
+.photo{
+  height:190px;
+  background:#eaf5f4;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:55px;
+  overflow:hidden
+}
+.photo img{width:100%;height:100%;object-fit:cover}
+.price{font-size:20px;font-weight:bold;color:#005456}
+input,textarea,select{
+  width:100%;
+  padding:11px;
+  border:1px solid #ccdada;
+  border-radius:8px;
+  margin-top:5px
+}
+label{font-size:14px;font-weight:bold}
+.formgrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:12px
+}
+.hidden{display:none}
+.success{background:#e1f6e9;padding:12px;border-radius:8px}
+.error{background:#fde8e8;padding:12px;border-radius:8px}
+footer{text-align:center;padding:30px;color:#687778}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<div class="logo">
+NEW STYLE
+<small>Your Style, Your Choice • আপনার স্টাইল, আপনার পছন্দ</small>
+</div>
+
+<nav>
+<button class="navbtn" onclick="show('home')">Home</button>
+<button class="navbtn" onclick="show('shop')">🛍️ Shop</button>
+<button class="navbtn" onclick="show('cart')">
+🛒 Cart (<span id="cartCount">0</span>)
+</button>
+<button class="navbtn" onclick="show('track')">🔎 Track Order</button>
+</nav>
+</div>
+</header>
+
+<main class="container">
+
+<section id="home">
+<div class="hero">
+<h1>Style that feels like you.</h1>
+<p>
+New Style-এ পাবেন আধুনিক ও আকর্ষণীয় Fashion & Lifestyle পণ্য।
+Three Piece, Burkha, Pants, Jeans, Shirts এবং আরও অনেক কিছু।
+</p>
+<button class="gold" onclick="show('shop')">
+Shop Now / কেনাকাটা করুন
+</button>
+</div>
+</section>
+
+<section id="shop" class="hidden">
+<div class="card">
+<h2>🛍️ Shop / পণ্যসমূহ</h2>
+<input id="search" placeholder="পণ্য খুঁজুন..." oninput="displayProducts()">
+</div>
+
+<br>
+<div id="products" class="grid"></div>
+</section>
+
+<section id="cart" class="hidden">
+<div class="card">
+<h2>🛒 Your Cart / আপনার কার্ট</h2>
+<div id="cartItems"></div>
+<h3>Total: ৳<span id="total">0</span></h3>
+<button class="primary" onclick="show('checkout')">
+Checkout / অর্ডার করুন
+</button>
+</div>
+</section>
+
+<section id="checkout" class="hidden">
+<div class="card">
+<h2>📦 Checkout / অর্ডার</h2>
+
+<form onsubmit="placeOrder(event)">
+
+<div class="formgrid">
+
+<label>
+নাম / Name
+<input id="name" required>
+</label>
+
+<label>
+মোবাইল / Phone
+<input id="phone" required>
+</label>
+
+<label>
+ঠিকানা / Address
+<textarea id="address" required></textarea>
+</label>
+
+<label>
+Payment Method
+<select id="payment">
+<option>Cash on Delivery</option>
+<option>bKash</option>
+<option>Nagad</option>
+</select>
+</label>
+
+</div>
+
+<br>
+<button class="gold">Place Order / অর্ডার করুন</button>
+
+</form>
+
+<div id="orderMessage"></div>
+</div>
+</section>
+
+<section id="track" class="hidden">
+<div class="card">
+
+<h2>🔎 Track Order / অর্ডার ট্র্যাক</h2>
+
+<form onsubmit="trackOrder(event)">
+
+<label>
+Order ID
+<input id="orderId" type="number" required>
+</label>
+
+<br>
+
+<label>
+Mobile Number
+<input id="trackPhone" required>
+</label>
+
+<br>
+
+<button class="primary">
+Track Order
+</button>
+
+</form>
+
+<br>
+<div id="trackingResult"></div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+© 2026 New Style • Fashion & Lifestyle
+</footer>
+
+<script>
+
+const SUPABASE_URL =
+"https://uxghdkarbhcuqrzdwqij.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_6MQ6p7vfz94_QCtYgNuyAQ_RfxzzxLN";
+
+let products=[];
+let cart=JSON.parse(localStorage.getItem("newStyleCart")||"[]");
+
+function show(id){
+
+document.querySelectorAll("main>section")
+.forEach(section=>section.classList.add("hidden"));
+
+document.getElementById(id)
+.classList.remove("hidden");
+
+if(id==="shop") displayProducts();
+if(id==="cart") displayCart();
+
+}
+
+async function api(path,options={}){
+
+const response=await fetch(
+SUPABASE_URL+"/rest/v1/"+path,
+{
+...options,
+headers:{
+"apikey":SUPABASE_KEY,
+"Content-Type":"application/json",
+...(options.headers||{})
+}
+});
+
+if(!response.ok)
+throw new Error(await response.text());
+
+return response.status===204
+?null
+:response.json();
+
+}
+
+async function loadProducts(){
+
+try{
+
+products=await api(
+"products?select=*&order=id.asc"
+);
+
+displayProducts();
+
+}catch(error){
+
+document.getElementById("products").innerHTML=
+'<div class="error">Products load হয়নি।</div>';
+
+}
+
+}
+
+function displayProducts(){
+
+let search=
+(document.getElementById("search")?.value||"")
+.toLowerCase();
+
+let list=products.filter(product=>
+(product.name+" "+product.category)
+.toLowerCase()
+.includes(search)
+);
+
+document.getElementById("products").innerHTML=
+list.map(product=>`
+
+<div class="product">
+
+<div class="photo">
+
+${product.image_url
+?`<img src="${product.image_url}">`
+:"👕"}
+
+</div>
+
+<h3>${product.name}</h3>
+
+<p>${product.category||""}</p>
+
+<div class="price">
+৳${Number(product.price||0).toLocaleString("en-BD")}
+</div>
+
+<br>
+
+<button class="primary"
+onclick="addToCart(${product.id})">
+🛒 Add to Cart
+</button>
+
+</div>
+
+`).join("")
+||
+"<p>এখনো কোনো পণ্য যোগ করা হয়নি।</p>";
+
+}
+
+function addToCart(id){
+
+cart.push(id);
+
+localStorage.setItem(
+"newStyleCart",
+JSON.stringify(cart)
+);
+
+updateCount();
+
+alert("পণ্যটি Cart-এ যোগ হয়েছে।");
+
+}
+
+function updateCount(){
+
+document.getElementById("cartCount")
+.textContent=cart.length;
+
+}
+
+function displayCart(){
+
+let list=cart
+.map((id,index)=>({
+product:products.find(p=>p.id==id),
+index:index
+}))
+.filter(x=>x.product);
+
+if(!list.length){
+
+document.getElementById("cartItems")
+.innerHTML="<p>আপনার Cart খালি।</p>";
+
+document.getElementById("total").textContent="0";
+
+return;
+
+}
+
+let total=0;
+
+document.getElementById("cartItems")
+.innerHTML=list.map(item=>{
+
+total+=Number(item.product.price||0);
+
+return`
+
+<div class="card">
+
+<b>${item.product.name}</b>
+
+<p>
+৳${Number(item.product.price||0)
+.toLocaleString("en-BD")}
+</p>
+
+<button onclick="removeCart(${item.index})">
+Remove
+</button>
+
+</div>
+
+`;
+
+}).join("");
+
+document.getElementById("total")
+.textContent=total.toLocaleString("en-BD");
+
+}
+
+function removeCart(index){
+
+cart.splice(index,1);
+
+localStorage.setItem(
+"newStyleCart",
+JSON.stringify(cart)
+);
+
+updateCount();
+displayCart();
+
+}
+
+async function placeOrder(event){
+
+event.preventDefault();
+
+if(!cart.length){
+
+alert("আপনার Cart খালি।");
+
+return;
+
+}
+
+let selected=cart
+.map(id=>products.find(p=>p.id==id))
+.filter(Boolean);
+
+let total=selected.reduce(
+(sum,p)=>sum+Number(p.price||0),0
+);
+
+let order={
+
+customer_name:
+document.getElementById("name").value,
+
+phone:
+document.getElementById("phone").value,
+
+address:
+document.getElementById("address").value,
+
+payment_method:
+document.getElementById("payment").value,
+
+total_amount:total,
+
+status:"Pending",
+
+items:selected.map(p=>({
+id:p.id,
+name:p.name,
+price:p.price
+}))
+
+};
+
+try{
+
+let result=await api(
+"orders",
+{
+method:"POST",
+headers:{
+"Prefer":"return=representation"
+},
+body:JSON.stringify(order)
+}
+);
+
+let orderNumber=result[0]?.id;
+
+cart=[];
+
+localStorage.setItem(
+"newStyleCart",
+"[]"
+);
+
+updateCount();
+
+document.getElementById("orderMessage")
+.innerHTML=
+`
+<div class="success">
+
+<h3>✅ অর্ডার সফল হয়েছে!</h3>
+
+<p>
+আপনার Order ID:
+<b>#${orderNumber}</b>
+</p>
+
+<p>
+এই Order ID এবং আপনার মোবাইল নম্বর দিয়ে
+Track Order থেকে অর্ডারটি দেখতে পারবেন।
+</p>
+
+</div>
+`;
+
+event.target.reset();
+
+show("track");
+
+}catch(error){
+
+document.getElementById("orderMessage")
+.innerHTML=
+'<div class="error">অর্ডার করা যায়নি। আবার চেষ্টা করুন।</div>';
+
+}
+
+}
+
+async function trackOrder(event){
+
+event.preventDefault();
+
+let id=document.getElementById("orderId").value;
+let phone=document.getElementById("trackPhone").value;
+
+try{
+
+let response=await fetch(
+SUPABASE_URL+
+"/rest/v1/rpc/track_order",
+{
+method:"POST",
+headers:{
+"apikey":SUPABASE_KEY,
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+p_order_id:Number(id),
+p_phone:phone.trim()
+})
+});
+
+if(!response.ok)
+throw new Error();
+
+let data=await response.json();
+
+if(!data.length){
+
+document.getElementById("trackingResult")
+.innerHTML=
+'<div class="error">এই তথ্য দিয়ে কোনো Order পাওয়া যায়নি।</div>';
+
+return;
+
+}
+
+let order=data[0];
+
+document.getElementById("trackingResult")
+.innerHTML=`
+
+<div class="card">
+
+<h2>Order #${order.id}</h2>
+
+<h3>
+Status: ${order.status}
+</h3>
+
+<p>
+💰 Total:
+<b>৳${Number(order.total_amount||0)
+.toLocaleString("en-BD")}</b>
+</p>
+
+<p>
+🚚 Courier:
+${order.courier_name||"Not assigned"}
+</p>
+
+<p>
+🔢 Tracking Number:
+${order.tracking_number||"Not assigned"}
+</p>
+
+<p>
+📅 Estimated Delivery:
+${order.estimated_delivery||"To be updated"}
+</p>
+
+</div>
+
+`;
+
+}catch(error){
+
+document.getElementById("trackingResult")
+.innerHTML=
+'<div class="error">Tracking করতে সমস্যা হয়েছে।</div>';
+
+}
+
+}
+
+updateCount();
+loadProducts();
+
+</script>
+
+</body>
+  </html>
