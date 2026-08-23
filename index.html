@@ -3,38 +3,2292 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>New Style | Fashion & Lifestyle</title>
 
+<meta name="description"
+content="New Style - Fashion & Lifestyle Store. Three Piece, Burkha, Pants, Jeans, Shirts and more.">
+
 <style>
-*{box-sizing:border-box}
-body{
+
+/* =========================
+   RESET
+========================= */
+
+*{
+  box-sizing:border-box;
   margin:0;
-  font-family:Arial,"Noto Sans Bengali",sans-serif;
-  background:#f4f8f8;
-  color:#173437
+  padding:0;
 }
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:
+    Arial,
+    "Noto Sans Bengali",
+    sans-serif;
+
+  background:#f7f8f6;
+  color:#172b2c;
+  line-height:1.6;
+}
+
+/* =========================
+   VARIABLES
+========================= */
+
+:root{
+  --green:#075c55;
+  --green-dark:#043f3a;
+  --green-light:#e8f4f1;
+  --gold:#d9a441;
+  --white:#ffffff;
+  --text:#172b2c;
+  --muted:#6c7b7b;
+  --border:#e2e8e6;
+  --danger:#d9534f;
+  --shadow:0 8px 25px rgba(0,0,0,.07);
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+  width:100%;
+  max-width:1180px;
+  margin:auto;
+  padding:0 18px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
 header{
-  background:#005456;
-  color:white;
-  padding:18px 15px;
   position:sticky;
   top:0;
-  z-index:10
+  z-index:1000;
+
+  background:rgba(255,255,255,.97);
+  border-bottom:1px solid var(--border);
+
+  backdrop-filter:blur(10px);
 }
-.container{max-width:1100px;margin:auto;padding:0 15px}
-.logo{font-size:28px;font-weight:bold}
-.logo small{display:block;font-size:12px;font-weight:normal}
-nav{margin-top:12px;display:flex;gap:7px;flex-wrap:wrap}
-button{
+
+.header-inner{
+  min-height:72px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  gap:15px;
+}
+
+.logo{
+  text-decoration:none;
+  color:var(--green);
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:.5px;
+}
+
+.logo span{
+  color:var(--gold);
+}
+
+.logo small{
+  display:block;
+  font-size:10px;
+  color:var(--muted);
+  letter-spacing:1px;
+  font-weight:600;
+}
+
+/* =========================
+   NAV
+========================= */
+
+.nav{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.nav button{
+  background:transparent;
+  color:var(--text);
   border:0;
+  padding:9px 12px;
   border-radius:8px;
-  padding:11px 15px;
-  font-weight:bold;
-  cursor:pointer
+  font-weight:700;
+  cursor:pointer;
 }
-.navbtn{background:white;color:#005456}
-.primary{background:#0b6c6e;color:white}
-.gold{background:#e8b544;color:#173437}
+
+.nav button:hover{
+  background:var(--green-light);
+  color:var(--green);
+}
+
+.cart-btn{
+  background:var(--green)!important;
+  color:white!important;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  margin-top:25px;
+
+  min-height:420px;
+
+  border-radius:25px;
+
+  background:
+    linear-gradient(
+      100deg,
+      rgba(4,63,58,.96),
+      rgba(7,92,85,.78)
+    ),
+    linear-gradient(135deg,#075c55,#d9a441);
+
+  color:white;
+
+  display:flex;
+  align-items:center;
+
+  overflow:hidden;
+
+  position:relative;
+}
+
+.hero:after{
+  content:"NEW STYLE";
+  position:absolute;
+  right:-30px;
+  bottom:-45px;
+
+  font-size:110px;
+  font-weight:900;
+
+  opacity:.07;
+}
+
+.hero-content{
+  max-width:650px;
+  padding:50px 35px;
+}
+
+.badge{
+  display:inline-block;
+
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.25);
+
+  padding:7px 13px;
+  border-radius:50px;
+
+  font-size:13px;
+  font-weight:bold;
+
+  margin-bottom:18px;
+}
+
+.hero h1{
+  font-size:48px;
+  line-height:1.12;
+  margin-bottom:18px;
+}
+
+.hero h1 span{
+  color:#f2c35d;
+}
+
+.hero p{
+  max-width:550px;
+  font-size:17px;
+  color:#e9f3f1;
+  margin-bottom:25px;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn{
+  border:0;
+  border-radius:10px;
+
+  padding:12px 20px;
+
+  font-size:14px;
+  font-weight:800;
+
+  cursor:pointer;
+  transition:.2s;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+}
+
+.btn-primary{
+  background:var(--gold);
+  color:#172b2c;
+}
+
+.btn-green{
+  background:var(--green);
+  color:white;
+}
+
+.btn-white{
+  background:white;
+  color:var(--green);
+}
+
+.btn-danger{
+  background:#ffe9e7;
+  color:var(--danger);
+}
+
+/* =========================
+   CATEGORY
+========================= */
+
+.section{
+  padding:38px 0;
+}
+
+.section-title{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+
+  gap:10px;
+  margin-bottom:18px;
+}
+
+.section-title h2{
+  font-size:27px;
+}
+
+.section-title p{
+  color:var(--muted);
+  font-size:14px;
+}
+
+.category-grid{
+  display:grid;
+  grid-template-columns:
+    repeat(auto-fit,minmax(130px,1fr));
+
+  gap:12px;
+}
+
+.category{
+  background:white;
+  border:1px solid var(--border);
+
+  border-radius:16px;
+
+  padding:20px 10px;
+
+  text-align:center;
+
+  cursor:pointer;
+
+  transition:.2s;
+}
+
+.category:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow);
+  border-color:#b8d5d0;
+}
+
+.category-icon{
+  width:52px;
+  height:52px;
+
+  margin:0 auto 9px;
+
+  border-radius:50%;
+
+  background:var(--green-light);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:25px;
+}
+
+.category h3{
+  font-size:14px;
+}
+
+/* =========================
+   SHOP
+========================= */
+
+.shop-box{
+  background:white;
+
+  border:1px solid var(--border);
+
+  border-radius:18px;
+
+  padding:18px;
+
+  margin-bottom:18px;
+}
+
+.search-row{
+  display:flex;
+  gap:10px;
+}
+
+.search{
+  flex:1;
+
+  border:1px solid var(--border);
+
+  padding:13px 15px;
+
+  border-radius:10px;
+
+  outline:none;
+
+  font-size:15px;
+}
+
+.search:focus{
+  border-color:var(--green);
+}
+
+.products{
+  display:grid;
+
+  grid-template-columns:
+    repeat(auto-fill,minmax(210px,1fr));
+
+  gap:17px;
+}
+
+.product{
+  background:white;
+
+  border:1px solid var(--border);
+
+  border-radius:17px;
+
+  overflow:hidden;
+
+  transition:.2s;
+}
+
+.product:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow);
+}
+
+.product-image{
+  height:230px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #eaf4f1,
+      #f8efe1
+    );
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:65px;
+
+  overflow:hidden;
+
+  position:relative;
+}
+
+.product-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.product-body{
+  padding:15px;
+}
+
+.product-category{
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:4px;
+}
+
+.product-name{
+  font-size:16px;
+  margin-bottom:6px;
+}
+
+.product-price{
+  font-size:19px;
+  font-weight:900;
+  color:var(--green);
+  margin-bottom:12px;
+}
+
+.product-body .btn{
+  width:100%;
+}
+
+/* =========================
+   FEATURES
+========================= */
+
+.features{
+  display:grid;
+
+  grid-template-columns:
+    repeat(auto-fit,minmax(200px,1fr));
+
+  gap:15px;
+}
+
+.feature{
+  background:white;
+
+  border:1px solid var(--border);
+
+  border-radius:16px;
+
+  padding:22px;
+}
+
+.feature-icon{
+  font-size:27px;
+  margin-bottom:8px;
+}
+
+.feature h3{
+  font-size:16px;
+  margin-bottom:5px;
+}
+
+.feature p{
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+  background:white;
+
+  border:1px solid var(--border);
+
+  border-radius:18px;
+
+  padding:22px;
+
+  box-shadow:0 3px 15px rgba(0,0,0,.03);
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+  gap:15px;
+}
+
+.field{
+  margin-bottom:14px;
+}
+
+.field label{
+  display:block;
+
+  font-size:13px;
+
+  font-weight:800;
+
+  margin-bottom:5px;
+}
+
+.field input,
+.field textarea,
+.field select{
+  width:100%;
+
+  padding:12px 13px;
+
+  border:1px solid var(--border);
+
+  border-radius:9px;
+
+  outline:none;
+
+  font-size:14px;
+
+  font-family:inherit;
+}
+
+.field textarea{
+  min-height:100px;
+  resize:vertical;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus{
+  border-color:var(--green);
+}
+
+/* =========================
+   CART
+========================= */
+
+.cart-item{
+  display:flex;
+
+  justify-content:space-between;
+  align-items:center;
+
+  gap:10px;
+
+  padding:14px 0;
+
+  border-bottom:1px solid var(--border);
+}
+
+.cart-item-name{
+  font-weight:800;
+}
+
+.cart-item-price{
+  color:var(--green);
+  font-weight:900;
+}
+
+.total-box{
+  margin-top:18px;
+
+  padding:18px;
+
+  border-radius:12px;
+
+  background:var(--green-light);
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+}
+
+/* =========================
+   TRACKING
+========================= */
+
+.tracking-box{
+  max-width:650px;
+  margin:auto;
+}
+
+.status{
+  display:inline-block;
+
+  padding:7px 13px;
+
+  border-radius:50px;
+
+  background:#fff3d2;
+
+  color:#775500;
+
+  font-weight:800;
+
+  font-size:13px;
+}
+
+/* =========================
+   MESSAGE
+========================= */
+
+.success{
+  background:#e5f7ec;
+
+  border:1px solid #bde4c9;
+
+  color:#176638;
+
+  padding:15px;
+
+  border-radius:12px;
+
+  margin-top:15px;
+}
+
+.error{
+  background:#ffeded;
+
+  border:1px solid #f3c4c4;
+
+  color:#a32929;
+
+  padding:15px;
+
+  border-radius:12px;
+
+  margin-top:15px;
+
+  word-break:break-word;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+  background:#073e3a;
+
+  color:#d8e9e6;
+
+  margin-top:40px;
+
+  padding:40px 0 20px;
+}
+
+.footer-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(auto-fit,minmax(200px,1fr));
+
+  gap:25px;
+
+  margin-bottom:25px;
+}
+
+footer h3{
+  color:white;
+  margin-bottom:10px;
+}
+
+footer p{
+  font-size:13px;
+  color:#b8cfcc;
+}
+
+.copyright{
+  text-align:center;
+
+  border-top:1px solid rgba(255,255,255,.1);
+
+  padding-top:18px;
+
+  font-size:12px;
+}
+
+/* =========================
+   HIDDEN
+========================= */
+
+.hidden{
+  display:none!important;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:700px){
+
+  .header-inner{
+    min-height:auto;
+    padding:12px 0;
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .logo{
+    text-align:center;
+  }
+
+  .nav{
+    justify-content:center;
+  }
+
+  .nav button{
+    font-size:12px;
+    padding:8px 9px;
+  }
+
+  .hero{
+    min-height:440px;
+    border-radius:20px;
+  }
+
+  .hero-content{
+    padding:35px 22px;
+  }
+
+  .hero h1{
+    font-size:36px;
+  }
+
+  .hero p{
+    font-size:15px;
+  }
+
+  .products{
+    grid-template-columns:
+      repeat(2,minmax(0,1fr));
+
+    gap:10px;
+  }
+
+  .product-image{
+    height:175px;
+    font-size:45px;
+  }
+
+  .product-body{
+    padding:11px;
+  }
+
+  .product-name{
+    font-size:14px;
+  }
+
+  .product-price{
+    font-size:17px;
+  }
+
+  .product-body .btn{
+    padding:10px 5px;
+    font-size:12px;
+  }
+
+  .category-grid{
+    grid-template-columns:
+      repeat(3,1fr);
+  }
+
+  .category{
+    padding:14px 5px;
+  }
+
+  .category-icon{
+    width:44px;
+    height:44px;
+    font-size:21px;
+  }
+
+  .search-row{
+    flex-direction:column;
+  }
+
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media(max-width:390px){
+
+  .products{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .hero h1{
+    font-size:31px;
+  }
+
+}
+
+/* =========================
+   LOADING
+========================= */
+
+.loading{
+  padding:40px;
+  text-align:center;
+  color:var(--muted);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+<div class="container header-inner">
+
+<a href="#" class="logo" onclick="show('home')">
+  NEW <span>STYLE</span>
+  <small>FASHION & LIFESTYLE</small>
+</a>
+
+<nav class="nav">
+
+<button onclick="show('home')">
+  🏠 Home
+</button>
+
+<button onclick="show('shop')">
+  🛍️ Shop
+</button>
+
+<button class="cart-btn" onclick="show('cart')">
+  🛒 Cart
+  (<span id="cartCount">0</span>)
+</button>
+
+<button onclick="show('track')">
+  🔎 Track
+</button>
+
+</nav>
+
+</div>
+
+</header>
+
+
+<main class="container">
+
+
+<!-- =========================
+     HOME
+========================= -->
+
+<section id="home">
+
+<div class="hero">
+
+<div class="hero-content">
+
+<div class="badge">
+  ✨ NEW COLLECTION 2026
+</div>
+
+<h1>
+Your Style.<br>
+Your <span>Choice.</span>
+</h1>
+
+<p>
+New Style-এ আপনার জন্য রয়েছে
+আধুনিক Fashion & Lifestyle-এর
+সেরা collection।
+Three Piece, Burkha, Pants,
+Jeans, Shirts এবং আরও অনেক কিছু।
+</p>
+
+<div class="hero-buttons">
+
+<button
+class="btn btn-primary"
+onclick="show('shop')">
+
+🛍️ Shop Now
+
+</button>
+
+<button
+class="btn btn-white"
+onclick="show('track')">
+
+🔎 Track Order
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CATEGORIES -->
+
+<div class="section">
+
+<div class="section-title">
+
+<div>
+<h2>Shop by Category</h2>
+<p>আপনার পছন্দের category বেছে নিন</p>
+</div>
+
+</div>
+
+
+<div class="category-grid">
+
+<div class="category"
+onclick="filterCategory('Three Piece')">
+
+<div class="category-icon">👗</div>
+<h3>Three Piece</h3>
+
+</div>
+
+
+<div class="category"
+onclick="filterCategory('Burkha')">
+
+<div class="category-icon">🧕</div>
+<h3>Burkha</h3>
+
+</div>
+
+
+<div class="category"
+onclick="filterCategory('Pants')">
+
+<div class="category-icon">👖</div>
+<h3>Pants</h3>
+
+</div>
+
+
+<div class="category"
+onclick="filterCategory('Jeans')">
+
+<div class="category-icon">👖</div>
+<h3>Jeans</h3>
+
+</div>
+
+
+<div class="category"
+onclick="filterCategory('Shirt')">
+
+<div class="category-icon">👔</div>
+<h3>Shirts</h3>
+
+</div>
+
+
+<div class="category"
+onclick="show('shop')">
+
+<div class="category-icon">✨</div>
+<h3>All Products</h3>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- FEATURES -->
+
+<div class="section">
+
+<div class="features">
+
+<div class="feature">
+
+<div class="feature-icon">🚚</div>
+
+<h3>Fast Delivery</h3>
+
+<p>
+সারা বাংলাদেশে দ্রুত delivery।
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">🛡️</div>
+
+<h3>Secure Order</h3>
+
+<p>
+নিরাপদ ও সহজ online ordering system।
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">💳</div>
+
+<h3>Cash on Delivery</h3>
+
+<p>
+পণ্য হাতে পেয়ে payment করার সুবিধা।
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">📦</div>
+
+<h3>Easy Tracking</h3>
+
+<p>
+Order ID দিয়ে সহজেই order track করুন।
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     SHOP
+========================= -->
+
+<section id="shop" class="hidden section">
+
+<div class="section-title">
+
+<div>
+<h2>🛍️ Our Collection</h2>
+<p>আমাদের latest products দেখুন</p>
+</div>
+
+</div>
+
+
+<div class="shop-box">
+
+<div class="search-row">
+
+<input
+id="search"
+class="search"
+placeholder="🔍 Search products..."
+oninput="displayProducts()">
+
+<button
+class="btn btn-green"
+onclick="loadProducts()">
+
+↻ Refresh
+
+</button>
+
+</div>
+
+</div>
+
+
+<div id="products" class="products">
+
+<div class="loading">
+Loading products...
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     CART
+========================= -->
+
+<section id="cart" class="hidden section">
+
+<div class="section-title">
+
+<div>
+<h2>🛒 Your Cart</h2>
+<p>আপনার নির্বাচিত পণ্যসমূহ</p>
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div id="cartItems"></div>
+
+
+<div class="total-box">
+
+<strong>
+Total / মোট
+</strong>
+
+<strong>
+৳<span id="total">0</span>
+</strong>
+
+</div>
+
+<br>
+
+<button
+class="btn btn-green"
+onclick="goCheckout()">
+
+📦 Checkout / অর্ডার করুন
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     CHECKOUT
+========================= -->
+
+<section id="checkout" class="hidden section">
+
+<div class="section-title">
+
+<div>
+<h2>📦 Checkout</h2>
+<p>আপনার delivery information দিন</p>
+</div>
+
+</div>
+
+
+<div class="card">
+
+<form onsubmit="placeOrder(event)">
+
+<div class="form-grid">
+
+
+<div class="field">
+
+<label>
+নাম / Name
+</label>
+
+<input
+id="name"
+required
+placeholder="আপনার নাম">
+
+</div>
+
+
+<div class="field">
+
+<label>
+মোবাইল / Phone
+</label>
+
+<input
+id="phone"
+required
+type="tel"
+placeholder="01XXXXXXXXX">
+
+</div>
+
+
+<div class="field">
+
+<label>
+ঠিকানা / Address
+</label>
+
+<textarea
+id="address"
+required
+placeholder="সম্পূর্ণ delivery address"></textarea>
+
+</div>
+
+
+<div class="field">
+
+<label>
+Payment Method
+</label>
+
+<select id="payment">
+
+<option>
+Cash on Delivery
+</option>
+
+<option>
+bKash
+</option>
+
+<option>
+Nagad
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<button
+class="btn btn-primary"
+type="submit">
+
+✅ Place Order / অর্ডার করুন
+
+</button>
+
+
+</form>
+
+
+<div id="orderMessage"></div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     TRACK ORDER
+========================= -->
+
+<section id="track" class="hidden section">
+
+<div class="tracking-box">
+
+<div class="section-title">
+
+<div>
+<h2>🔎 Track Your Order</h2>
+<p>Order ID এবং mobile number দিয়ে অর্ডার দেখুন</p>
+</div>
+
+</div>
+
+
+<div class="card">
+
+<form onsubmit="trackOrder(event)">
+
+<div class="field">
+
+<label>
+Order ID
+</label>
+
+<input
+id="orderId"
+type="number"
+required
+placeholder="যেমন: 10">
+
+</div>
+
+
+<div class="field">
+
+<label>
+Mobile Number
+</label>
+
+<input
+id="trackPhone"
+required
+placeholder="01XXXXXXXXX">
+
+</div>
+
+
+<button
+class="btn btn-green"
+type="submit">
+
+🔎 Track Order
+
+</button>
+
+</form>
+
+
+<div id="trackingResult"></div>
+
+</div>
+
+</div>
+
+</section>
+
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+
+<h3>NEW STYLE</h3>
+
+<p>
+Your Style, Your Choice.
+</p>
+
+<p>
+Fashion & Lifestyle-এর
+আধুনিক collection।
+</p>
+
+</div>
+
+
+<div>
+
+<h3>Quick Links</h3>
+
+<p>Home</p>
+<p>Shop</p>
+<p>Track Order</p>
+
+</div>
+
+
+<div>
+
+<h3>Categories</h3>
+
+<p>Three Piece</p>
+<p>Burkha</p>
+<p>Jeans & Pants</p>
+<p>Shirts</p>
+
+</div>
+
+
+<div>
+
+<h3>Customer Service</h3>
+
+<p>
+📞 Contact us
+</p>
+
+<p>
+🚚 Delivery Information
+</p>
+
+<p>
+↩️ Return Policy
+</p>
+
+</div>
+
+</div>
+
+
+<div class="copyright">
+
+© 2026 New Style.
+All Rights Reserved.
+
+</div>
+
+</div>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   SUPABASE
+========================= */
+
+const SUPABASE_URL =
+"https://uxghdkarbhcuqrzdwqij.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_6MQ6p7vfz94_QCtYgNuyAQ_RfxzzxLN";
+
+
+/* =========================
+   DATA
+========================= */
+
+let products = [];
+
+let cart =
+JSON.parse(
+localStorage.getItem("newStyleCart") || "[]"
+);
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+function show(id){
+
+document
+.querySelectorAll("main > section")
+.forEach(section => {
+
+section.classList.add("hidden");
+
+});
+
+document
+.getElementById(id)
+.classList.remove("hidden");
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+
+if(id === "shop"){
+displayProducts();
+}
+
+if(id === "cart"){
+displayCart();
+}
+
+}
+
+
+/* =========================
+   SUPABASE API
+========================= */
+
+async function api(path, options = {}){
+
+const response =
+await fetch(
+SUPABASE_URL +
+"/rest/v1/" +
+path,
+{
+...options,
+
+headers:{
+"apikey":SUPABASE_KEY,
+
+"Authorization":
+"Bearer " + SUPABASE_KEY,
+
+"Content-Type":
+"application/json",
+
+...(options.headers || {})
+}
+
+});
+
+if(!response.ok){
+
+const errorText =
+await response.text();
+
+throw new Error(errorText);
+
+}
+
+const text =
+await response.text();
+
+return text
+? JSON.parse(text)
+:null;
+
+}
+
+
+/* =========================
+   LOAD PRODUCTS
+========================= */
+
+async function loadProducts(){
+
+const box =
+document.getElementById("products");
+
+box.innerHTML =
+`<div class="loading">
+⏳ Loading products...
+</div>`;
+
+try{
+
+products =
+await api(
+"products?select=*&order=id.asc"
+);
+
+displayProducts();
+
+}catch(error){
+
+console.error(error);
+
+box.innerHTML =
+`
+<div class="error">
+<strong>Products load হয়নি।</strong>
+<br>
+Supabase connection পরীক্ষা করুন।
+</div>
+`;
+
+}
+
+}
+
+
+/* =========================
+   DISPLAY PRODUCTS
+========================= */
+
+function displayProducts(){
+
+const box =
+document.getElementById("products");
+
+if(!box) return;
+
+
+let search =
+(
+document.getElementById("search")
+?.value || ""
+).toLowerCase();
+
+
+let list =
+products.filter(product => {
+
+const text =
+(
+(product.name || "") +
+" " +
+(product.category || "")
+).toLowerCase();
+
+return text.includes(search);
+
+});
+
+
+if(!list.length){
+
+box.innerHTML =
+`
+<div class="card">
+<p>
+এখনো কোনো পণ্য যোগ করা হয়নি।
+</p>
+</div>
+`;
+
+return;
+
+}
+
+
+box.innerHTML =
+list.map(product => `
+
+<div class="product">
+
+<div class="product-image">
+
+${
+product.image_url
+?
+`<img src="${product.image_url}" alt="${product.name}">`
+:
+"👕"
+}
+
+</div>
+
+
+<div class="product-body">
+
+<div class="product-category">
+${product.category || "Fashion"}
+</div>
+
+<h3 class="product-name">
+${product.name}
+</h3>
+
+<div class="product-price">
+৳${Number(product.price || 0)
+.toLocaleString("en-BD")}
+</div>
+
+
+<button
+class="btn btn-green"
+onclick="addToCart(${product.id})">
+
+🛒 Add to Cart
+
+</button>
+
+</div>
+
+</div>
+
+`).join("");
+
+}
+
+
+/* =========================
+   CATEGORY FILTER
+========================= */
+
+function filterCategory(category){
+
+show("shop");
+
+const search =
+document.getElementById("search");
+
+search.value = category;
+
+displayProducts();
+
+}
+
+
+/* =========================
+   CART
+========================= */
+
+function addToCart(id){
+
+cart.push(id);
+
+localStorage.setItem(
+"newStyleCart",
+JSON.stringify(cart)
+);
+
+updateCount();
+
+alert(
+"✅ পণ্যটি আপনার Cart-এ যোগ হয়েছে।"
+);
+
+}
+
+
+function updateCount(){
+
+document
+.getElementById("cartCount")
+.textContent =
+cart.length;
+
+}
+
+
+function displayCart(){
+
+const box =
+document.getElementById("cartItems");
+
+
+const list =
+cart
+.map((id,index)=>({
+
+product:
+products.find(
+p => p.id == id
+),
+
+index
+
+}))
+.filter(x => x.product);
+
+
+if(!list.length){
+
+box.innerHTML =
+`
+<div class="loading">
+🛒 আপনার Cart এখনো খালি।
+</div>
+`;
+
+document
+.getElementById("total")
+.textContent = "0";
+
+return;
+
+}
+
+
+let total = 0;
+
+
+box.innerHTML =
+list.map(item => {
+
+const product =
+item.product;
+
+const price =
+Number(product.price || 0);
+
+total += price;
+
+
+return `
+
+<div class="cart-item">
+
+<div>
+
+<div class="cart-item-name">
+${product.name}
+</div>
+
+<div class="cart-item-price">
+৳${price.toLocaleString("en-BD")}
+</div>
+
+</div>
+
+
+<button
+class="btn btn-danger"
+onclick="removeCart(${item.index})">
+
+Remove
+
+</button>
+
+</div>
+
+`;
+
+}).join("");
+
+
+document
+.getElementById("total")
+.textContent =
+total.toLocaleString("en-BD");
+
+}
+
+
+function removeCart(index){
+
+cart.splice(index,1);
+
+localStorage.setItem(
+"newStyleCart",
+JSON.stringify(cart)
+);
+
+updateCount();
+
+displayCart();
+
+}
+
+
+function goCheckout(){
+
+if(!cart.length){
+
+alert(
+"আপনার Cart খালি। আগে একটি পণ্য নির্বাচন করুন।"
+);
+
+return;
+
+}
+
+show("checkout");
+
+}
+
+
+/* =========================
+   PLACE ORDER
+========================= */
+
+async function placeOrder(event){
+
+event.preventDefault();
+
+
+if(!cart.length){
+
+alert(
+"আপনার Cart খালি।"
+);
+
+return;
+
+}
+
+
+const selected =
+cart
+.map(id =>
+products.find(
+p => p.id == id
+)
+)
+.filter(Boolean);
+
+
+const total =
+selected.reduce(
+(sum,p)=>
+sum + Number(p.price || 0),
+0
+);
+
+
+const order = {
+
+customer_name:
+document
+.getElementById("name")
+.value
+.trim(),
+
+phone:
+document
+.getElementById("phone")
+.value
+.trim(),
+
+address:
+document
+.getElementById("address")
+.value
+.trim(),
+
+payment_method:
+document
+.getElementById("payment")
+.value,
+
+total_amount:
+total,
+
+status:
+"Pending",
+
+items:
+selected.map(p => ({
+
+id:p.id,
+
+name:p.name,
+
+price:Number(p.price)
+
+}))
+
+};
+
+
+try{
+
+const response =
+await fetch(
+SUPABASE_URL +
+"/rest/v1/orders",
+{
+
+method:"POST",
+
+headers:{
+
+"apikey":
+SUPABASE_KEY,
+
+"Authorization":
+"Bearer " + SUPABASE_KEY,
+
+"Content-Type":
+"application/json",
+
+"Prefer":
+"return=representation"
+
+},
+
+body:
+JSON.stringify(order)
+
+});
+
+
+const text =
+await response.text();
+
+
+if(!response.ok){
+
+console.error(
+"Supabase error:",
+text
+);
+
+throw new Error(text);
+
+}
+
+
+const result =
+JSON.parse(text);
+
+
+const orderNumber =
+result[0]?.id;
+
+
+cart = [];
+
+
+localStorage.setItem(
+"newStyleCart",
+"[]"
+);
+
+
+updateCount();
+
+
+document
+.getElementById("orderMessage")
+.innerHTML = `
+
+<div class="success">
+
+<h3>
+🎉 অর্ডার সফল হয়েছে!
+</h3>
+
+<p>
+আপনার Order ID:
+<strong>#${orderNumber}</strong>
+</p>
+
+<p>
+এই Order ID এবং আপনার
+মোবাইল নম্বর দিয়ে
+অর্ডার Track করতে পারবেন।
+</p>
+
+<br>
+
+<button
+class="btn btn-green"
+onclick="show('track')">
+
+🔎 Track Order
+
+</button>
+
+</div>
+
+`;
+
+
+event.target.reset();
+
+
+}catch(error){
+
+console.error(
+"Order failed:",
+error
+);
+
+
+document
+.getElementById("orderMessage")
+.innerHTML = `
+
+<div class="error">
+
+<strong>
+❌ অর্ডার করা যায়নি।
+</strong>
+
+<p>
+দয়া করে আবার চেষ্টা করুন।
+</p>
+
+<small>
+${error.message}
+</small>
+
+</div>
+
+`;
+
+}
+
+}
+
+
+/* =========================
+   TRACK ORDER
+========================= */
+
+async function trackOrder(event){
+
+event.preventDefault();
+
+
+const id =
+document
+.getElementById("orderId")
+.value;
+
+
+const phone =
+document
+.getElementById("trackPhone")
+.value
+.trim();
+
+
+const resultBox =
+document
+.getElementById("trackingResult");
+
+
+resultBox.innerHTML =
+`
+<div class="loading">
+🔎 Searching order...
+</div>
+`;
+
+
+try{
+
+const response =
+await fetch(
+SUPABASE_URL +
+"/rest/v1/rpc/track_order",
+{
+
+method:"POST",
+
+headers:{
+
+"apikey":
+SUPABASE_KEY,
+
+"Authorization":
+"Bearer " + SUPABASE_KEY,
+
+"Content-Type":
+"application/json"
+
+},
+
+body:
+JSON.stringify({
+
+p_order_id:
+Number(id),
+
+p_phone:
+phone
+
+})
+
+});
+
+
+const text =
+await response.text();
+
+
+if(!response.ok){
+
+throw new Error(text);
+
+}
+
+
+const data =
+JSON.parse(text);
+
+
+if(!data.length){
+
+resultBox.innerHTML =
+`
+<div class="error">
+
+❌ এই তথ্য দিয়ে
+কোনো Order পাওয়া যায়নি।
+
+</div>
+`;
+
+return;
+
+}
+
+
+const order =
+data[0];
+
+
+resultBox.innerHTML = `
+
+<div class="success">
+
+<h3>
+📦 Order #${order.id}
+</h3>
+
+<br>
+
+<p>
+<strong>Status:</strong>
+<span class="status">
+${order.status || "Pending"}
+</span>
+</p>
+
+<p>
+💰 Total:
+<strong>
+৳${Number(order.total_amount || 0)
+.toLocaleString("en-BD")}
+</strong>
+</p>
+
+<p>
+🚚 Courier:
+${order.courier_name || "Not assigned"}
+</p>
+
+<p>
+🔢 Tracking Number:
+${order.tracking_number || "Not assigned"}
+</p>
+
+<p>
+📅 Estimated Delivery:
+${order.estimated_delivery || "To be updated"}
+</p>
+
+</div>
+
+`;
+
+
+}catch(error){
+
+console.error(
+"Tracking error:",
+error
+);
+
+
+resultBox.innerHTML =
+`
+<div class="error">
+
+❌ Tracking করতে সমস্যা হয়েছে।
+
+<br><br>
+
+<small>
+${error.message}
+</small>
+
+</div>
+`;
+
+}
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+updateCount();
+
+loadProducts();
+
+</script>
+
+</body>
+</html>.gold{background:#e8b544;color:#173437}
 main{padding:25px 0}
 .hero{
   background:white;
