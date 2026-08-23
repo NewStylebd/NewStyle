@@ -2394,120 +2394,237 @@ Checkout / অর্ডার করুন
 </section>
 
 <section id="checkout" class="hidden">
-<div class="card">
-<h2>📦 Checkout / অর্ডার</h2>
 
-<form onsubmit="placeOrder(event)">
+  <div class="card">
 
-<div class="formgrid">
+    <h2>📦 Checkout / অর্ডার</h2>
 
-<label>
-নাম / Name
-<input id="name" required>
-</label>
+    <p>
+      আপনার সঠিক তথ্য দিয়ে অর্ডারটি সম্পন্ন করুন।
+    </p>
 
-<label>
-মোবাইল / Phone
-<input id="phone" required>
-</label>
+    <form onsubmit="placeOrder(event)">
 
-   <div class="checkout-card">
+      <!-- Customer Information -->
+      <div class="checkout-card">
 
-  <h3>📍 Delivery Location</h3>
+        <h3>👤 Customer Information</h3>
 
-  <div class="form-group">
-    <label for="division">বিভাগ / Division *</label>
+        <div class="formgrid">
 
-    <select id="division" required onchange="loadDistricts()">
-      <option value="">বিভাগ নির্বাচন করুন</option>
-      <option value="Dhaka">ঢাকা</option>
-      <option value="Chattogram">চট্টগ্রাম</option>
-      <option value="Rajshahi">রাজশাহী</option>
-      <option value="Khulna">খুলনা</option>
-      <option value="Barishal">বরিশাল</option>
-      <option value="Sylhet">সিলেট</option>
-      <option value="Rangpur">রংপুর</option>
-      <option value="Mymensingh">ময়মনসিংহ</option>
-    </select>
+          <label>
+            নাম / Name
+            <input
+              id="name"
+              type="text"
+              placeholder="আপনার পূর্ণ নাম"
+              required
+            >
+          </label>
+
+          <label>
+            মোবাইল / Phone
+            <input
+              id="phone"
+              type="tel"
+              placeholder="01XXXXXXXXX"
+              required
+            >
+          </label>
+
+        </div>
+
+      </div>
+
+
+      <!-- Delivery Location -->
+      <div class="checkout-card">
+
+        <h3>📍 Delivery Location</h3>
+
+        <p>
+          সঠিক লোকেশন নির্বাচন করুন।
+        </p>
+
+
+        <!-- Division -->
+        <label>
+          বিভাগ / Division *
+
+          <select
+            id="division"
+            required
+            onchange="loadDistricts()"
+          >
+
+            <option value="">
+              বিভাগ নির্বাচন করুন
+            </option>
+
+            <option value="Dhaka">
+              ঢাকা
+            </option>
+
+            <option value="Chattogram">
+              চট্টগ্রাম
+            </option>
+
+            <option value="Rajshahi">
+              রাজশাহী
+            </option>
+
+            <option value="Khulna">
+              খুলনা
+            </option>
+
+            <option value="Barishal">
+              বরিশাল
+            </option>
+
+            <option value="Sylhet">
+              সিলেট
+            </option>
+
+            <option value="Rangpur">
+              রংপুর
+            </option>
+
+            <option value="Mymensingh">
+              ময়মনসিংহ
+            </option>
+
+          </select>
+
+        </label>
+
+
+        <br>
+
+
+        <!-- District -->
+        <label>
+          জেলা / District *
+
+          <select
+            id="district"
+            required
+            onchange="loadUpazilas()"
+          >
+
+            <option value="">
+              আগে বিভাগ নির্বাচন করুন
+            </option>
+
+          </select>
+
+        </label>
+
+
+        <br>
+
+
+        <!-- Upazila -->
+        <label>
+          থানা / উপজেলা *
+
+          <select
+            id="upazila"
+            required
+          >
+
+            <option value="">
+              আগে জেলা নির্বাচন করুন
+            </option>
+
+          </select>
+
+        </label>
+
+
+        <br>
+
+
+        <!-- Full Address -->
+        <label>
+          বিস্তারিত ঠিকানা / Full Address *
+
+          <textarea
+            id="address"
+            rows="4"
+            placeholder="গ্রাম/মহল্লা, বাড়ি, রোড, বাজার ইত্যাদি লিখুন"
+            required
+          ></textarea>
+
+        </label>
+
+      </div>
+
+
+      <!-- Customer Note -->
+      <div class="checkout-card">
+
+        <h3>📝 Customer Note</h3>
+
+        <p>
+          বিশেষ কোনো নির্দেশনা থাকলে লিখুন।
+          <strong>(Optional)</strong>
+        </p>
+
+        <textarea
+          id="customerNote"
+          rows="3"
+          placeholder="যেমন: বিকাল ৫টার পরে ডেলিভারি চাই..."
+        ></textarea>
+
+      </div>
+
+
+      <!-- Payment -->
+      <div class="checkout-card">
+
+        <h3>💳 Payment Method</h3>
+
+        <label>
+          Payment Method
+
+          <select id="payment" required>
+
+            <option value="Cash on Delivery">
+              Cash on Delivery
+            </option>
+
+            <option value="bKash">
+              bKash
+            </option>
+
+            <option value="Nagad">
+              Nagad
+            </option>
+
+          </select>
+
+        </label>
+
+      </div>
+
+
+      <!-- Submit -->
+      <br>
+
+      <button
+        type="submit"
+        class="gold"
+      >
+        🛍️ Place Order / অর্ডার করুন
+      </button>
+
+    </form>
+
+    <!-- Order Message -->
+    <div id="orderMessage"></div>
+
   </div>
 
-                        upazila.innerHTML += `
-      <option value="${name}">
-        ${name}
-      </option>
-    `;
-
-  });
-}
-  <div class="form-group">
-    <label for="district">জেলা / District *</label>
-
-    <select id="district" required onchange="loadUpazilas()">
-      <option value="">আগে বিভাগ নির্বাচন করুন</option>
-    </select>
-  </div>
-
-  <div class="form-group">
-    <label for="upazila">থানা / উপজেলা *</label>
-
-    <select id="upazila" required>
-      <option value="">আগে জেলা নির্বাচন করুন</option>
-    </select>
-  </div>
-
-  <div class="form-group">
-    <label for="address">বিস্তারিত ঠিকানা / Full Address *</label>
-
-    <textarea
-      id="address"
-      rows="3"
-      placeholder="গ্রাম/মহল্লা, বাড়ি, রোড ইত্যাদি"
-      required
-    ></textarea>
-  </div>
-
-</div>
-
-<div class="checkout-card">
-
-  <h3>📝 Customer Note</h3>
-
-  <p>
-    বিশেষ কোনো নির্দেশনা থাকলে লিখুন।
-    <strong>(Optional)</strong>
-  </p>
-
-  <textarea
-    id="customerNote"
-    rows="3"
-    placeholder="যেমন: বিকাল ৫টার পরে ডেলিভারি চাই..."
-  ></textarea>
-
-</div>
-   
-<label>
-ঠিকানা / Address
-<textarea id="address" required></textarea>
-</label>
-
-<label>
-Payment Method
-<select id="payment">
-<option>Cash on Delivery</option>
-<option>bKash</option>
-<option>Nagad</option>
-</select>
-</label>
-
-</div>
-
-<br>
-<button class="gold">Place Order / অর্ডার করুন</button>
-
-</form>
-
-<div id="orderMessage"></div>
-</div>
 </section>
 
 <section id="track" class="hidden">
