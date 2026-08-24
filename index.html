@@ -2674,395 +2674,1419 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 "sb_publishable_6MQ6p7vfz94_QCtYgNuyAQ_RfxzzxLN";
 
-let products=[];
-let cart=JSON.parse(localStorage.getItem("newStyleCart")||"[]");
 
-function show(id){
+/* =========================================
+   CART & PRODUCTS
+========================================= */
 
-document.querySelectorAll("main>section")
-.forEach(section=>section.classList.add("hidden"));
+let products = [];
 
-document.getElementById(id)
-.classList.remove("hidden");
-
-if(id==="shop") displayProducts();
-if(id==="cart") displayCart();
-
-}
-
-async function api(path,options={}){
-
-const response=await fetch(
-SUPABASE_URL+"/rest/v1/"+path,
-{
-...options,
-headers:{
-"apikey":SUPABASE_KEY,
-"Content-Type":"application/json",
-...(options.headers||{})
-}
-});
-
-if(!response.ok)
-throw new Error(await response.text());
-
-return response.status===204
-?null
-:response.json();
-
-}
-
-async function loadProducts(){
-
-try{
-
-products=await api(
-"products?select=*&order=id.asc"
+let cart =
+JSON.parse(
+localStorage.getItem("newStyleCart") || "[]"
 );
 
-displayProducts();
 
-}catch(error){
-
-document.getElementById("products").innerHTML=
-'<div class="error">Products load হয়নি।</div>';
-
-}
-
-}
-
-function displayProducts(){
-
-let search=
-(document.getElementById("search")?.value||"")
-.toLowerCase();
-
-let list=products.filter(product=>
-(product.name+" "+product.category)
-.toLowerCase()
-.includes(search)
-);
-
-document.getElementById("products").innerHTML=
-list.map(product=>`
-
-<div class="product">
-
-<div class="photo">
-
-${product.image_url
-?`<img src="${product.image_url}">`
-:"👕"}
-
-</div>
-
-<h3>${product.name}</h3>
-
-<p>${product.category||""}</p>
-
-<div class="price">
-৳${Number(product.price||0).toLocaleString("en-BD")}
-</div>
-
-<br>
-
-<button class="primary"
-onclick="addToCart(${product.id})">
-🛒 Add to Cart
-</button>
-
-</div>
-
-`).join("")
-||
-"<p>এখনো কোনো পণ্য যোগ করা হয়নি।</p>";
-
-}
-
-function addToCart(id){
-
-cart.push(id);
-
-localStorage.setItem(
-"newStyleCart",
-JSON.stringify(cart)
-);
-
-updateCount();
-
-alert("পণ্যটি Cart-এ যোগ হয়েছে।");
-
-}
-
-function updateCount(){
-
-document.getElementById("cartCount")
-.textContent=cart.length;
-
-}
-
-function displayCart(){
-
-let list=cart
-.map((id,index)=>({
-product:products.find(p=>p.id==id),
-index:index
-}))
-.filter(x=>x.product);
-
-if(!list.length){
-
-document.getElementById("cartItems")
-.innerHTML="<p>আপনার Cart খালি।</p>";
-
-document.getElementById("total").textContent="0";
-
-return;
-
-}
-
-let total=0;
-
-document.getElementById("cartItems")
-.innerHTML=list.map(item=>{
-
-total+=Number(item.product.price||0);
-
-return`
-
-<div class="card">
-
-<b>${item.product.name}</b>
-
-<p>
-৳${Number(item.product.price||0)
-.toLocaleString("en-BD")}
-</p>
-
-<button onclick="removeCart(${item.index})">
-Remove
-</button>
-
-</div>
-
-`;
-
-}).join("");
-
-document.getElementById("total")
-.textContent=total.toLocaleString("en-BD");
-
-}
-
-function removeCart(index){
-
-cart.splice(index,1);
-
-localStorage.setItem(
-"newStyleCart",
-JSON.stringify(cart)
-);
-
-updateCount();
-displayCart();
-
-}
-
-async function placeOrder(event){
-
-event.preventDefault();
-
-if(!cart.length){
-
-alert("আপনার Cart খালি।");
-
-return;
-
-}
-
-let selected=cart
-.map(id=>products.find(p=>p.id==id))
-.filter(Boolean);
-
-let total=selected.reduce(
-(sum,p)=>sum+Number(p.price||0),0
-);
-
-let order={
-
-customer_name:
-document.getElementById("name").value,
-
-phone:
-document.getElementById("phone").value,
-
-address:
-document.getElementById("address").value,
-
-payment_method:
-document.getElementById("payment").value,
-
-total_amount:total,
-
-status:"Pending",
-
-items:selected.map(p=>({
-id:p.id,
-name:p.name,
-price:p.price
-}))
+/* =========================================
+   BANGLADESH LOCATION DATA
+========================================= */
+
+const locationData = {
+
+  "Dhaka": {
+    "Dhaka": [
+      "Dhamrai",
+      "Dohar",
+      "Keraniganj",
+      "Nawabganj",
+      "Savar"
+    ],
+    "Faridpur": [
+      "Alfadanga",
+      "Bhanga",
+      "Boalmari",
+      "Charbhadrasan",
+      "Faridpur Sadar",
+      "Madhukhali",
+      "Nagarkanda",
+      "Sadarpur",
+      "Saltha"
+    ],
+    "Gazipur": [
+      "Gazipur Sadar",
+      "Kaliakair",
+      "Kaliganj",
+      "Kapasia",
+      "Sreepur"
+    ],
+    "Gopalganj": [
+      "Gopalganj Sadar",
+      "Kashiani",
+      "Kotalipara",
+      "Muksudpur",
+      "Tungipara"
+    ],
+    "Kishoreganj": [
+      "Austagram",
+      "Bajitpur",
+      "Bhairab",
+      "Hossainpur",
+      "Itna",
+      "Karimganj",
+      "Katiadi",
+      "Kishoreganj Sadar",
+      "Kuliarchar",
+      "Mithamain",
+      "Nikli",
+      "Pakundia",
+      "Tarail"
+    ],
+    "Madaripur": [
+      "Kalkini",
+      "Madaripur Sadar",
+      "Rajoir",
+      "Shibchar"
+    ],
+    "Manikganj": [
+      "Daulatpur",
+      "Ghior",
+      "Harirampur",
+      "Manikganj Sadar",
+      "Saturia",
+      "Shibalaya",
+      "Singair"
+    ],
+    "Munshiganj": [
+      "Gazaria",
+      "Lohajang",
+      "Munshiganj Sadar",
+      "Sirajdikhan",
+      "Sreenagar",
+      "Tongibari"
+    ],
+    "Narayanganj": [
+      "Araihazar",
+      "Bandar",
+      "Narayanganj Sadar",
+      "Rupganj",
+      "Sonargaon"
+    ],
+    "Narsingdi": [
+      "Belabo",
+      "Monohardi",
+      "Narsingdi Sadar",
+      "Palash",
+      "Raipura",
+      "Shibpur"
+    ],
+    "Rajbari": [
+      "Baliakandi",
+      "Goalanda",
+      "Kalukhali",
+      "Pangsha",
+      "Rajbari Sadar"
+    ],
+    "Shariatpur": [
+      "Bhedarganj",
+      "Damudya",
+      "Gosairhat",
+      "Naria",
+      "Shariatpur Sadar",
+      "Zajira"
+    ],
+    "Tangail": [
+      "Basail",
+      "Bhuapur",
+      "Delduar",
+      "Dhanbari",
+      "Ghatail",
+      "Gopalpur",
+      "Kalihati",
+      "Madhupur",
+      "Mirzapur",
+      "Nagarpur",
+      "Sakhipur",
+      "Tangail Sadar"
+    ]
+  },
+
+  "Chattogram": {
+    "Bandarban": [
+      "Alikadam",
+      "Bandarban Sadar",
+      "Lama",
+      "Naikhongchhari",
+      "Rowangchhari",
+      "Ruma",
+      "Thanchi"
+    ],
+    "Brahmanbaria": [
+      "Akhaura",
+      "Ashuganj",
+      "Bancharampur",
+      "Brahmanbaria Sadar",
+      "Bijoynagar",
+      "Kasba",
+      "Nabinagar",
+      "Nasirnagar",
+      "Sarail"
+    ],
+    "Chandpur": [
+      "Chandpur Sadar",
+      "Faridganj",
+      "Haimchar",
+      "Hajiganj",
+      "Kachua",
+      "Matlab Dakshin",
+      "Matlab Uttar",
+      "Shahrasti"
+    ],
+    "Chattogram": [
+      "Anwara",
+      "Banshkhali",
+      "Boalkhali",
+      "Chandanaish",
+      "Fatikchhari",
+      "Hathazari",
+      "Lohagara",
+      "Mirsharai",
+      "Patiya",
+      "Rangunia",
+      "Raozan",
+      "Sandwip",
+      "Satkania",
+      "Sitakunda"
+    ],
+    "Cox's Bazar": [
+      "Chakaria",
+      "Cox's Bazar Sadar",
+      "Eidgaon",
+      "Kutubdia",
+      "Maheshkhali",
+      "Pekua",
+      "Ramu",
+      "Teknaf",
+      "Ukhiya"
+    ],
+    "Cumilla": [
+      "Barura",
+      "Brahmanpara",
+      "Burichong",
+      "Chandina",
+      "Chauddagram",
+      "Cumilla Adarsha Sadar",
+      "Cumilla Sadar Dakshin",
+      "Daudkandi",
+      "Debidwar",
+      "Homna",
+      "Laksam",
+      "Meghna",
+      "Monoharganj",
+      "Muradnagar",
+      "Nangalkot",
+      "Titas"
+    ],
+    "Feni": [
+      "Chhagalnaiya",
+      "Daganbhuiyan",
+      "Feni Sadar",
+      "Fulgazi",
+      "Parshuram",
+      "Sonagazi"
+    ],
+    "Khagrachhari": [
+      "Dighinala",
+      "Guimara",
+      "Khagrachhari Sadar",
+      "Lakshmichhari",
+      "Mahalchhari",
+      "Manikchhari",
+      "Matiranga",
+      "Panchhari",
+      "Ramgarh"
+    ],
+    "Lakshmipur": [
+      "Kamalnagar",
+      "Lakshmipur Sadar",
+      "Raipur",
+      "Ramganj",
+      "Ramgati"
+    ],
+    "Noakhali": [
+      "Begumganj",
+      "Chatkhil",
+      "Companiganj",
+      "Hatiya",
+      "Kabirhat",
+      "Senbag",
+      "Sonaimuri",
+      "Subarnachar",
+      "Noakhali Sadar"
+    ],
+    "Rangamati": [
+      "Baghaichhari",
+      "Barkal",
+      "Belaichhari",
+      "Juraichhari",
+      "Kaptai",
+      "Kaukhali",
+      "Langadu",
+      "Naniarchar",
+      "Rajasthali",
+      "Rangamati Sadar"
+    ]
+  },
+
+  "Rajshahi": {
+    "Bogura": [
+      "Adamdighi",
+      "Bogura Sadar",
+      "Dhunat",
+      "Dhupchanchia",
+      "Gabtali",
+      "Kahaloo",
+      "Nandigram",
+      "Sariakandi",
+      "Shajahanpur",
+      "Sherpur",
+      "Shibganj",
+      "Sonatala"
+    ],
+    "Chapainawabganj": [
+      "Bholahat",
+      "Chapainawabganj Sadar",
+      "Gomastapur",
+      "Nachole",
+      "Shibganj"
+    ],
+    "Joypurhat": [
+      "Akkelpur",
+      "Joypurhat Sadar",
+      "Kalai",
+      "Khetlal",
+      "Panchbibi"
+    ],
+    "Naogaon": [
+      "Atrai",
+      "Badalgachhi",
+      "Dhamoirhat",
+      "Manda",
+      "Mahadebpur",
+      "Naogaon Sadar",
+      "Niamatpur",
+      "Patnitala",
+      "Porsha",
+      "Raninagar",
+      "Sapahar"
+    ],
+    "Natore": [
+      "Bagatipara",
+      "Baraigram",
+      "Gurudaspur",
+      "Lalpur",
+      "Natore Sadar",
+      "Singra"
+    ],
+    "Pabna": [
+      "Atgharia",
+      "Bera",
+      "Bhangura",
+      "Chatmohar",
+      "Faridpur",
+      "Ishwardi",
+      "Pabna Sadar",
+      "Santhia",
+      "Sujanagar"
+    ],
+    "Rajshahi": [
+      "Bagha",
+      "Bagmara",
+      "Charghat",
+      "Durgapur",
+      "Godagari",
+      "Mohanpur",
+      "Paba",
+      "Putia",
+      "Tanore"
+    ],
+    "Sirajganj": [
+      "Belkuchi",
+      "Chauhali",
+      "Kamarkhanda",
+      "Kazipur",
+      "Raiganj",
+      "Shahjadpur",
+      "Sirajganj Sadar",
+      "Tarash",
+      "Ullahpara"
+    ]
+  },
+
+  "Khulna": {
+    "Bagerhat": [
+      "Bagerhat Sadar",
+      "Chitalmari",
+      "Fakirhat",
+      "Kachua",
+      "Mollahat",
+      "Mongla",
+      "Morrelganj",
+      "Rampal",
+      "Sarankhola"
+    ],
+    "Chuadanga": [
+      "Alamdanga",
+      "Chuadanga Sadar",
+      "Damurhuda",
+      "Jibannagar"
+    ],
+    "Jashore": [
+      "Abhaynagar",
+      "Bagherpara",
+      "Chaugachha",
+      "Jashore Sadar",
+      "Jhikargachha",
+      "Keshabpur",
+      "Manirampur",
+      "Sharsha"
+    ],
+    "Jhenaidah": [
+      "Harinakunda",
+      "Jhenaidah Sadar",
+      "Kaliganj",
+      "Kotchandpur",
+      "Maheshpur",
+      "Shailkupa"
+    ],
+    "Khulna": [
+      "Batiaghata",
+      "Dacope",
+      "Dighalia",
+      "Dumuria",
+      "Koyra",
+      "Paikgachha",
+      "Phultala",
+      "Rupsa",
+      "Terokhada"
+    ],
+    "Kushtia": [
+      "Bheramara",
+      "Daulatpur",
+      "Khoksa",
+      "Kumarkhali",
+      "Kushtia Sadar",
+      "Mirpur"
+    ],
+    "Magura": [
+      "Magura Sadar",
+      "Mohammadpur",
+      "Shalikha",
+      "Sreepur"
+    ],
+    "Meherpur": [
+      "Gangni",
+      "Meherpur Sadar",
+      "Mujibnagar"
+    ],
+    "Narail": [
+      "Kalia",
+      "Lohagara",
+      "Narail Sadar"
+    ],
+    "Satkhira": [
+      "Ashashuni",
+      "Debhata",
+      "Kalaroa",
+      "Kaliganj",
+      "Satkhira Sadar",
+      "Shyamnagar",
+      "Tala"
+    ]
+  },
+
+  "Barishal": {
+    "Barguna": [
+      "Amtali",
+      "Bamna",
+      "Barguna Sadar",
+      "Betagi",
+      "Patharghata",
+      "Taltali"
+    ],
+    "Barishal": [
+      "Agailjhara",
+      "Babuganj",
+      "Bakerganj",
+      "Banaripara",
+      "Barishal Sadar",
+      "Gaurnadi",
+      "Hizla",
+      "Mehendiganj",
+      "Muladi",
+      "Wazirpur"
+    ],
+    "Bhola": [
+      "Bhola Sadar",
+      "Borhanuddin",
+      "Char Fasson",
+      "Daulatkhan",
+      "Lalmohan",
+      "Manpura",
+      "Tazumuddin"
+    ],
+    "Jhalokathi": [
+      "Jhalokathi Sadar",
+      "Kathalia",
+      "Nalchity",
+      "Rajapur"
+    ],
+    "Patuakhali": [
+      "Bauphal",
+      "Dashmina",
+      "Dumki",
+      "Galachipa",
+      "Kalapara",
+      "Mirzaganj",
+      "Patuakhali Sadar",
+      "Rangabali"
+    ],
+    "Pirojpur": [
+      "Bhandaria",
+      "Kawkhali",
+      "Mathbaria",
+      "Nazirpur",
+      "Nesarabad",
+      "Pirojpur Sadar",
+      "Zianagar"
+    ]
+  },
+
+  "Sylhet": {
+    "Habiganj": [
+      "Ajmiriganj",
+      "Bahubal",
+      "Baniachong",
+      "Chunarughat",
+      "Habiganj Sadar",
+      "Lakhai",
+      "Madhabpur",
+      "Nabiganj",
+      "Shayestaganj"
+    ],
+    "Moulvibazar": [
+      "Barlekha",
+      "Juri",
+      "Kamalganj",
+      "Kulaura",
+      "Moulvibazar Sadar",
+      "Rajnagar",
+      "Sreemangal"
+    ],
+    "Sunamganj": [
+      "Bishwambharpur",
+      "Chhatak",
+      "Derai",
+      "Dharampasha",
+      "Dowarabazar",
+      "Jagannathpur",
+      "Jamalganj",
+      "Madhyanagar",
+      "Shalla",
+      "Shantiganj",
+      "Sunamganj Sadar",
+      "Tahirpur"
+    ],
+    "Sylhet": [
+      "Balaganj",
+      "Beanibazar",
+      "Bishwanath",
+      "Companiganj",
+      "Fenchuganj",
+      "Golapganj",
+      "Gowainghat",
+      "Jaintiapur",
+      "Kanaighat",
+      "Osmani Nagar",
+      "South Surma",
+      "Sylhet Sadar",
+      "Zakiganj"
+    ]
+  },
+
+  "Rangpur": {
+    "Dinajpur": [
+      "Birampur",
+      "Birganj",
+      "Bochaganj",
+      "Chirirbandar",
+      "Dinajpur Sadar",
+      "Fulbari",
+      "Ghoraghat",
+      "Hakimpur",
+      "Kaharole",
+      "Khansama",
+      "Nawabganj",
+      "Parbatipur"
+    ],
+    "Gaibandha": [
+      "Fulchhari",
+      "Gaibandha Sadar",
+      "Gobindaganj",
+      "Palashbari",
+      "Sadullapur",
+      "Saghata",
+      "Sundarganj"
+    ],
+    "Kurigram": [
+      "Bhurungamari",
+      "Char Rajibpur",
+      "Chilmari",
+      "Kurigram Sadar",
+      "Nageshwari",
+      "Phulbari",
+      "Rajarhat",
+      "Raumari",
+      "Ulipur"
+    ],
+    "Lalmonirhat": [
+      "Aditmari",
+      "Hatibandha",
+      "Kaliganj",
+      "Lalmonirhat Sadar",
+      "Patgram"
+    ],
+    "Nilphamari": [
+      "Dimla",
+      "Domar",
+      "Jaldhaka",
+      "Kishoreganj",
+      "Nilphamari Sadar",
+      "Saidpur"
+    ],
+    "Panchagarh": [
+      "Atwari",
+      "Boda",
+      "Debiganj",
+      "Panchagarh Sadar",
+      "Tetulia"
+    ],
+    "Rangpur": [
+      "Badarganj",
+      "Gangachara",
+      "Kaunia",
+      "Mithapukur",
+      "Pirganj",
+      "Pirgachha",
+      "Rangpur Sadar",
+      "Taraganj"
+    ],
+    "Thakurgaon": [
+      "Baliadangi",
+      "Haripur",
+      "Pirganj",
+      "Ranisankail",
+      "Thakurgaon Sadar"
+    ]
+  },
+
+  "Mymensingh": {
+    "Jamalpur": [
+      "Baksiganj",
+      "Dewanganj",
+      "Islampur",
+      "Jamalpur Sadar",
+      "Madarganj",
+      "Melandaha",
+      "Sarishabari"
+    ],
+    "Mymensingh": [
+      "Bhaluka",
+      "Dhobaura",
+      "Fulbaria",
+      "Gaffargaon",
+      "Gauripur",
+      "Haluaghat",
+      "Ishwarganj",
+      "Muktagachha",
+      "Mymensingh Sadar",
+      "Nandail",
+      "Phulpur",
+      "Tarakanda",
+      "Trishal"
+    ],
+    "Netrokona": [
+      "Atpara",
+      "Barhatta",
+      "Durgapur",
+      "Khaliajuri",
+      "Kalmakanda",
+      "Kendua",
+      "Madan",
+      "Mohanganj",
+      "Netrokona Sadar",
+      "Purbadhala"
+    ],
+    "Sherpur": [
+      "Jhenaigati",
+      "Nakla",
+      "Nalitabari",
+      "Sherpur Sadar",
+      "Sreebardi"
+    ]
+  }
 
 };
 
-try{
 
-let result=await api(
-"orders",
-{
-method:"POST",
-headers:{
-"Prefer":"return=representation"
-},
-body:JSON.stringify(order)
-}
-);
+/* =========================================
+   SHOW SECTION
+========================================= */
 
-let orderNumber=result[0]?.id;
+function show(id){
 
-cart=[];
+  document
+  .querySelectorAll("main>section")
+  .forEach(section =>
+    section.classList.add("hidden")
+  );
 
-localStorage.setItem(
-"newStyleCart",
-"[]"
-);
+  document
+  .getElementById(id)
+  .classList.remove("hidden");
 
-updateCount();
+  if(id==="shop")
+    displayProducts();
 
-document.getElementById("orderMessage")
-.innerHTML=
-`
-<div class="success">
-
-<h3>✅ অর্ডার সফল হয়েছে!</h3>
-
-<p>
-আপনার Order ID:
-<b>#${orderNumber}</b>
-</p>
-
-<p>
-এই Order ID এবং আপনার মোবাইল নম্বর দিয়ে
-Track Order থেকে অর্ডারটি দেখতে পারবেন।
-</p>
-
-</div>
-`;
-
-event.target.reset();
-
-show("track");
-
-}catch(error){
-
-document.getElementById("orderMessage")
-.innerHTML=
-'<div class="error">অর্ডার করা যায়নি। আবার চেষ্টা করুন।</div>';
+  if(id==="cart")
+    displayCart();
 
 }
 
+
+/* =========================================
+   SUPABASE API
+========================================= */
+
+async function api(path,options={}){
+
+  const response =
+  await fetch(
+    SUPABASE_URL +
+    "/rest/v1/" +
+    path,
+    {
+      ...options,
+
+      headers:{
+        "apikey":SUPABASE_KEY,
+        "Authorization":"Bearer "+SUPABASE_KEY,
+        "Content-Type":"application/json",
+
+        ...(options.headers||{})
+      }
+    }
+  );
+
+  if(!response.ok)
+    throw new Error(
+      await response.text()
+    );
+
+  return response.status===204
+    ?null
+    :response.json();
+
 }
+
+
+/* =========================================
+   PRODUCTS
+========================================= */
+
+async function loadProducts(){
+
+  try{
+
+    products =
+    await api(
+      "products?select=*&order=id.asc"
+    );
+
+    displayProducts();
+
+  }catch(error){
+
+    document.getElementById("products")
+    .innerHTML=
+    '<div class="error">Products load হয়নি।</div>';
+
+  }
+
+}
+
+
+function displayProducts(){
+
+  let search =
+  (
+    document.getElementById("search")?.value
+    ||""
+  ).toLowerCase();
+
+  let list =
+  products.filter(product =>
+    (
+      product.name+
+      " "+
+      product.category
+    )
+    .toLowerCase()
+    .includes(search)
+  );
+
+
+  document.getElementById("products")
+  .innerHTML=
+
+  list.map(product=>`
+
+    <div class="product">
+
+      <div class="photo">
+
+        ${
+          product.image_url
+
+          ? `<img src="${product.image_url}">`
+
+          : "👕"
+        }
+
+      </div>
+
+      <h3>${product.name}</h3>
+
+      <p>${product.category||""}</p>
+
+      <div class="price">
+
+        ৳${Number(product.price||0)
+        .toLocaleString("en-BD")}
+
+      </div>
+
+      <br>
+
+      <button
+        class="primary"
+        onclick="addToCart(${product.id})"
+      >
+        🛒 Add to Cart
+      </button>
+
+    </div>
+
+  `).join("")
+
+  ||
+  "<p>এখনো কোনো পণ্য যোগ করা হয়নি।</p>";
+
+}
+
+
+/* =========================================
+   CART
+========================================= */
+
+function addToCart(id){
+
+  cart.push(id);
+
+  localStorage.setItem(
+    "newStyleCart",
+    JSON.stringify(cart)
+  );
+
+  updateCount();
+
+  alert("পণ্যটি Cart-এ যোগ হয়েছে।");
+
+}
+
+
+function updateCount(){
+
+  const count =
+  document.getElementById("cartCount");
+
+  if(count)
+    count.textContent=cart.length;
+
+}
+
+
+function displayCart(){
+
+  let list =
+  cart
+  .map((id,index)=>({
+
+    product:
+    products.find(p=>p.id==id),
+
+    index:index
+
+  }))
+  .filter(x=>x.product);
+
+
+  if(!list.length){
+
+    document.getElementById("cartItems")
+    .innerHTML=
+    "<p>আপনার Cart খালি।</p>";
+
+    document.getElementById("total")
+    .textContent="0";
+
+    return;
+
+  }
+
+
+  let total=0;
+
+
+  document.getElementById("cartItems")
+  .innerHTML=
+
+  list.map(item=>{
+
+    total +=
+    Number(item.product.price||0);
+
+    return `
+
+      <div class="card">
+
+        <b>${item.product.name}</b>
+
+        <p>
+          ৳${Number(item.product.price||0)
+          .toLocaleString("en-BD")}
+        </p>
+
+        <button
+          onclick="removeCart(${item.index})"
+        >
+          Remove
+        </button>
+
+      </div>
+
+    `;
+
+  }).join("");
+
+
+  document.getElementById("total")
+  .textContent =
+  total.toLocaleString("en-BD");
+
+}
+
+
+function removeCart(index){
+
+  cart.splice(index,1);
+
+  localStorage.setItem(
+    "newStyleCart",
+    JSON.stringify(cart)
+  );
+
+  updateCount();
+
+  displayCart();
+
+}
+
+
+/* =========================================
+   LOCATION - DISTRICTS
+========================================= */
+
+function loadDistricts(){
+
+  const division =
+  document.getElementById("division");
+
+  const district =
+  document.getElementById("district");
+
+  const upazila =
+  document.getElementById("upazila");
+
+
+  if(!division || !district || !upazila)
+    return;
+
+
+  district.innerHTML =
+  '<option value="">জেলা নির্বাচন করুন</option>';
+
+  upazila.innerHTML =
+  '<option value="">আগে জেলা নির্বাচন করুন</option>';
+
+
+  const districts =
+  locationData[division.value];
+
+
+  if(!districts)
+    return;
+
+
+  Object.keys(districts)
+  .forEach(name=>{
+
+    const option =
+    document.createElement("option");
+
+    option.value=name;
+
+    option.textContent=name;
+
+    district.appendChild(option);
+
+  });
+
+}
+
+
+/* =========================================
+   LOCATION - UPAZILAS
+========================================= */
+
+function loadUpazilas(){
+
+  const division =
+  document.getElementById("division");
+
+  const district =
+  document.getElementById("district");
+
+  const upazila =
+  document.getElementById("upazila");
+
+
+  if(!division || !district || !upazila)
+    return;
+
+
+  upazila.innerHTML =
+  '<option value="">থানা/উপজেলা নির্বাচন করুন</option>';
+
+
+  const list =
+  locationData[
+    division.value
+  ]?.[
+    district.value
+  ];
+
+
+  if(!list)
+    return;
+
+
+  list.forEach(name=>{
+
+    const option =
+    document.createElement("option");
+
+    option.value=name;
+
+    option.textContent=name;
+
+    upazila.appendChild(option);
+
+  });
+
+}
+
+
+/* =========================================
+   PLACE ORDER
+========================================= */
+
+async function placeOrder(event){
+
+  event.preventDefault();
+
+
+  if(!cart.length){
+
+    alert("আপনার Cart খালি।");
+
+    return;
+
+  }
+
+
+  const selected =
+  cart
+  .map(id =>
+    products.find(p=>p.id==id)
+  )
+  .filter(Boolean);
+
+
+  const total =
+  selected.reduce(
+    (sum,p)=>
+      sum+Number(p.price||0),
+    0
+  );
+
+
+  /* -----------------------------
+     CUSTOMER INFORMATION
+  ----------------------------- */
+
+  const customerName =
+  document.getElementById("name").value.trim();
+
+  const phone =
+  document.getElementById("phone").value.trim();
+
+
+  /* -----------------------------
+     LOCATION
+  ----------------------------- */
+
+  const division =
+  document.getElementById("division").value;
+
+  const district =
+  document.getElementById("district").value;
+
+  const upazila =
+  document.getElementById("upazila").value;
+
+  const address =
+  document.getElementById("address").value.trim();
+
+
+  /* -----------------------------
+     CUSTOMER NOTE
+  ----------------------------- */
+
+  const customerNote =
+  document.getElementById("customerNote")
+  ?.value.trim() || "";
+
+
+  /* -----------------------------
+     PAYMENT
+  ----------------------------- */
+
+  const payment =
+  document.getElementById("payment").value;
+
+
+  /* -----------------------------
+     COMPLETE ADDRESS
+  ----------------------------- */
+
+  const completeAddress =
+  `বিভাগ: ${division}
+জেলা: ${district}
+থানা/উপজেলা: ${upazila}
+বিস্তারিত: ${address}`;
+
+
+  /* -----------------------------
+     ORDER DATA
+  ----------------------------- */
+
+  const order = {
+
+    customer_name:
+    customerName,
+
+    phone:
+    phone,
+
+    address:
+    completeAddress,
+
+    payment_method:
+    payment,
+
+    total_amount:
+    total,
+
+    status:
+    "Pending",
+
+    items:
+    selected.map(p=>({
+
+      id:p.id,
+
+      name:p.name,
+
+      price:p.price
+
+    })),
+
+    customer_note:
+    customerNote
+
+  };
+
+
+  try{
+
+    const result =
+    await api(
+      "orders",
+      {
+        method:"POST",
+
+        headers:{
+          "Prefer":
+          "return=representation"
+        },
+
+        body:
+        JSON.stringify(order)
+
+      }
+    );
+
+
+    const orderNumber =
+    result[0]?.id;
+
+
+    cart=[];
+
+    localStorage.setItem(
+      "newStyleCart",
+      "[]"
+    );
+
+
+    updateCount();
+
+
+    document.getElementById("orderMessage")
+    .innerHTML=
+
+    `
+
+      <div class="success">
+
+        <h3>
+          ✅ অর্ডার সফল হয়েছে!
+        </h3>
+
+        <p>
+          আপনার Order ID:
+          <b>#${orderNumber}</b>
+        </p>
+
+        <p>
+          এই Order ID এবং আপনার মোবাইল নম্বর দিয়ে
+          Track Order থেকে অর্ডারটি দেখতে পারবেন।
+        </p>
+
+      </div>
+
+    `;
+
+
+    event.target.reset();
+
+
+    show("track");
+
+
+  }catch(error){
+
+    console.error(
+      "Order Error:",
+      error
+    );
+
+
+    document.getElementById("orderMessage")
+    .innerHTML=
+
+    `
+      <div class="error">
+
+        <b>
+          ❌ অর্ডার করা যায়নি।
+        </b>
+
+        <br>
+
+        দয়া করে আবার চেষ্টা করুন।
+
+      </div>
+    `;
+
+  }
+
+}
+
+
+/* =========================================
+   TRACK ORDER
+========================================= */
 
 async function trackOrder(event){
 
-event.preventDefault();
+  event.preventDefault();
 
-let id=document.getElementById("orderId").value;
-let phone=document.getElementById("trackPhone").value;
 
-try{
+  let id =
+  document.getElementById("orderId").value;
 
-let response=await fetch(
-SUPABASE_URL+
-"/rest/v1/rpc/track_order",
-{
-method:"POST",
-headers:{
-"apikey":SUPABASE_KEY,
-"Content-Type":"application/json"
-},
-body:JSON.stringify({
-p_order_id:Number(id),
-p_phone:phone.trim()
-})
-});
+  let phone =
+  document.getElementById("trackPhone")
+  .value;
 
-if(!response.ok)
-throw new Error();
 
-let data=await response.json();
+  try{
 
-if(!data.length){
+    let response =
+    await fetch(
+      SUPABASE_URL+
+      "/rest/v1/rpc/track_order",
+      {
+        method:"POST",
 
-document.getElementById("trackingResult")
-.innerHTML=
-'<div class="error">এই তথ্য দিয়ে কোনো Order পাওয়া যায়নি।</div>';
+        headers:{
+          "apikey":SUPABASE_KEY,
+          "Authorization":
+          "Bearer "+SUPABASE_KEY,
+          "Content-Type":
+          "application/json"
+        },
 
-return;
+        body:
+        JSON.stringify({
+
+          p_order_id:
+          Number(id),
+
+          p_phone:
+          phone.trim()
+
+        })
+
+      }
+    );
+
+
+    if(!response.ok)
+      throw new Error();
+
+
+    let data =
+    await response.json();
+
+
+    if(!data.length){
+
+      document.getElementById(
+        "trackingResult"
+      )
+      .innerHTML=
+
+      '<div class="error">এই তথ্য দিয়ে কোনো Order পাওয়া যায়নি।</div>';
+
+      return;
+
+    }
+
+
+    let order=data[0];
+
+
+    document.getElementById(
+      "trackingResult"
+    )
+    .innerHTML=
+
+    `
+
+      <div class="card">
+
+        <h2>
+          Order #${order.id}
+        </h2>
+
+        <h3>
+          Status: ${order.status}
+        </h3>
+
+        <p>
+          💰 Total:
+          <b>
+            ৳${Number(
+              order.total_amount||0
+            ).toLocaleString("en-BD")}
+          </b>
+        </p>
+
+        <p>
+          🚚 Courier:
+          ${order.courier_name||"Not assigned"}
+        </p>
+
+        <p>
+          🔢 Tracking Number:
+          ${order.tracking_number||"Not assigned"}
+        </p>
+
+        <p>
+          📅 Estimated Delivery:
+          ${order.estimated_delivery||"To be updated"}
+        </p>
+
+      </div>
+
+    `;
+
+
+  }catch(error){
+
+    document.getElementById(
+      "trackingResult"
+    )
+    .innerHTML=
+
+    '<div class="error">Tracking করতে সমস্যা হয়েছে।</div>';
+
+  }
 
 }
 
-let order=data[0];
 
-document.getElementById("trackingResult")
-.innerHTML=`
-
-<div class="card">
-
-<h2>Order #${order.id}</h2>
-
-<h3>
-Status: ${order.status}
-</h3>
-
-<p>
-💰 Total:
-<b>৳${Number(order.total_amount||0)
-.toLocaleString("en-BD")}</b>
-</p>
-
-<p>
-🚚 Courier:
-${order.courier_name||"Not assigned"}
-</p>
-
-<p>
-🔢 Tracking Number:
-${order.tracking_number||"Not assigned"}
-</p>
-
-<p>
-📅 Estimated Delivery:
-${order.estimated_delivery||"To be updated"}
-</p>
-
-</div>
-
-`;
-
-}catch(error){
-
-document.getElementById("trackingResult")
-.innerHTML=
-'<div class="error">Tracking করতে সমস্যা হয়েছে।</div>';
-
-}
-
-}
+/* =========================================
+   START WEBSITE
+========================================= */
 
 updateCount();
+
 loadProducts();
 
-</script>
+   </script>
 
 </body>
   </html>
